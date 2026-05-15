@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FLIO × HbA1c Pilot Report — AI-READI v3</title>
+  <title>FLIO × HbA1c Report — AI-READI v3</title>
   <style>
     :root {
       --bg: #f8f9fa;
@@ -35,6 +35,7 @@
     }
     header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
     header p  { font-size: 1.05rem; opacity: 0.88; max-width: 640px; margin: 0 auto; }
+    .badges { margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
     .badge {
       display: inline-block;
       background: rgba(255,255,255,0.18);
@@ -42,9 +43,9 @@
       border-radius: 20px;
       padding: 0.25rem 0.85rem;
       font-size: 0.8rem;
-      margin-top: 1rem;
       letter-spacing: 0.04em;
     }
+    .badge.updated { background: rgba(255,235,59,0.25); border-color: rgba(255,235,59,0.5); }
 
     main {
       max-width: 900px;
@@ -68,7 +69,7 @@
       color: var(--text);
     }
 
-    p { margin-bottom: 0.9rem; color: var(--text); }
+    p { margin-bottom: 0.9rem; }
 
     .card {
       background: var(--card);
@@ -79,10 +80,9 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
 
-    /* Summary stat boxes */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 1rem;
       margin: 1.25rem 0;
     }
@@ -94,10 +94,9 @@
       text-align: center;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    .stat-box .value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .stat-box .value { font-size: 1.7rem; font-weight: 700; color: var(--accent); }
     .stat-box .label { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
 
-    /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -118,9 +117,7 @@
       vertical-align: middle;
     }
     tr:nth-child(even) td { background: #fafafa; }
-    .na { color: var(--muted); font-style: italic; }
 
-    /* Group color dots */
     .dot {
       display: inline-block;
       width: 10px; height: 10px;
@@ -129,7 +126,6 @@
       vertical-align: middle;
     }
 
-    /* Figures */
     .figure {
       margin: 1.5rem 0;
       text-align: center;
@@ -150,7 +146,6 @@
       margin-right: auto;
     }
 
-    /* Callout boxes */
     .callout {
       border-left: 4px solid var(--accent);
       background: #e8f0fe;
@@ -163,10 +158,28 @@
       border-color: #f9a825;
       background: #fffde7;
     }
+    .callout.key {
+      border-color: #2e7d32;
+      background: #e8f5e9;
+    }
 
-    /* Correlation result row */
-    .sig   { color: #2e7d32; font-weight: 700; }
-    .ns    { color: var(--muted); }
+    .sig  { color: #2e7d32; font-weight: 700; }
+    .ns   { color: var(--muted); }
+    .diff { font-weight: 600; }
+
+    /* Version toggle */
+    .version-note {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .version-note::before { content: "📊"; font-size: 1.1rem; }
 
     footer {
       text-align: center;
@@ -181,12 +194,21 @@
 <body>
 
 <header>
-  <h1>FLIO × HbA1c Pilot Analysis</h1>
+  <h1>FLIO × HbA1c Analysis</h1>
   <p>Retinal fluorescence lifetime imaging versus glycated hemoglobin across diabetes stages</p>
-  <span class="badge">AI-READI v3.0.0 &nbsp;·&nbsp; Pilot n = 5 &nbsp;·&nbsp; May 2026</span>
+  <div class="badges">
+    <span class="badge">AI-READI v3.0.0</span>
+    <span class="badge updated">Updated · n = 100 · May 2026</span>
+    <span class="badge">Full cohort: n = 1,792 pending</span>
+  </div>
 </header>
 
 <main>
+
+  <div class="version-note">
+    Results updated from the 5-participant pipeline validation to a 100-participant pilot.
+    Effect sizes and correlations are substantially revised — see Interpretation.
+  </div>
 
   <!-- Overview -->
   <h2>Overview</h2>
@@ -194,15 +216,17 @@
     This pilot examines whether retinal <strong>fluorescence lifetime imaging ophthalmoscopy (FLIO)</strong>
     differs between participants with and without Type 2 Diabetes, using HbA1c as a continuous glycemic marker.
     Data are drawn from the <a href="https://doi.org/10.60775/fairhub.3" target="_blank">AI-READI v3.0.0 dataset</a>
-    (2,280 participants). This report covers the first 5 participants as a pipeline validation.
+    (2,280 participants total). This report covers the first 100 participants; full-cohort analysis (n = 1,792
+    with both FLIO and HbA1c) is in progress.
   </p>
 
   <div class="stats-grid">
-    <div class="stat-box"><div class="value">5</div><div class="label">Participants (pilot)</div></div>
+    <div class="stat-box"><div class="value">100</div><div class="label">Participants (this report)</div></div>
     <div class="stat-box"><div class="value">1,792</div><div class="label">With FLIO + HbA1c (full)</div></div>
     <div class="stat-box"><div class="value">4</div><div class="label">FLIO channels</div></div>
     <div class="stat-box"><div class="value">12.5 ps</div><div class="label">Time bin resolution</div></div>
-    <div class="stat-box"><div class="value">−0.99 ns</div><div class="label">Δτ (DM vs No-DM, SW)</div></div>
+    <div class="stat-box"><div class="value">−0.12 ns</div><div class="label">Δτ SW (DM vs No-DM)</div></div>
+    <div class="stat-box"><div class="value">~5 min</div><div class="label">Extraction time</div></div>
   </div>
 
   <!-- Method -->
@@ -212,90 +236,53 @@
     <p>
       Each FLIO DICOM contains a 1024-frame × 256 × 256 pixel time-resolved photon-count cube
       (Heidelberg Engineering device, 80 MHz laser, 12.5 ps per time bin).
-      For each image, photon counts were summed across all pixels to yield a mean spatial decay curve,
-      then the <em>intensity-weighted mean photon arrival time</em> was computed as:
+      Photon counts were summed across all pixels to yield a spatial mean decay curve,
+      then the <em>intensity-weighted mean photon arrival time</em> was computed:
     </p>
     <p style="text-align:center; font-family: monospace; background:#f1f3f4; padding:0.6rem 1rem; border-radius:6px; margin:0.8rem 0;">
       τ<sub>mean</sub> = Σ(t<sub>i</sub> · counts<sub>i</sub>) / Σ(counts<sub>i</sub>)
     </p>
     <p>
-      This is a computationally simple proxy for the fluorescence lifetime that correlates
-      strongly with the τ<sub>m</sub> obtained from full bi-exponential fitting. Values are reported in nanoseconds.
-      Four channels were processed: short wavelength (SW, 498–560 nm) and long wavelength (LW, 560–720 nm),
-      for each eye independently.
+      This is a computationally tractable proxy for fluorescence lifetime, computed
+      across the whole retinal image (256×256 pixels).
+      Four channels are reported: short wavelength (SW, 498–560 nm) and long wavelength
+      (LW, 560–720 nm), bilateral.
     </p>
     <h3>HbA1c</h3>
     <p>
       HbA1c (%) was extracted from the OMOP CDM <code>measurement</code> table
-      (source: <code>import_hba1c</code>; concept ID 3000963). The ADA diagnostic threshold of 6.5%
-      was used to classify participants as diabetic vs non-diabetic.
+      (source: <code>import_hba1c</code>). The ADA diagnostic threshold of 6.5%
+      separates diabetic from non-diabetic participants.
     </p>
   </div>
 
-  <!-- Participants -->
-  <h2>Pilot Participants</h2>
+  <!-- Cohort -->
+  <h2>Cohort Composition (n = 100)</h2>
   <table>
     <thead>
-      <tr>
-        <th>ID</th>
-        <th>Diabetes Group</th>
-        <th>HbA1c</th>
-        <th>SW Left (ns)</th>
-        <th>SW Right (ns)</th>
-        <th>LW Left (ns)</th>
-        <th>LW Right (ns)</th>
-      </tr>
+      <tr><th>Group</th><th>n (left eye)</th><th>n (right eye)</th><th>HbA1c range</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td>1002</td>
-        <td><span class="dot" style="background:var(--nodm)"></span>Healthy (No DM)</td>
-        <td>5.6%</td>
-        <td>4.81</td>
-        <td>3.18</td>
-        <td>4.08</td>
-        <td>3.49</td>
+        <td><span class="dot" style="background:var(--nodm)"></span>No DM (healthy)</td>
+        <td>34</td><td>33</td><td>4.2 – 6.4%</td>
       </tr>
       <tr>
-        <td>1001</td>
         <td><span class="dot" style="background:var(--predm)"></span>Pre-DM / Lifestyle</td>
-        <td>5.7%</td>
-        <td>4.63</td>
-        <td>4.44</td>
-        <td>3.99</td>
-        <td>3.86</td>
+        <td>27</td><td>26</td><td>5.1 – 6.4%</td>
       </tr>
       <tr>
-        <td>1004</td>
         <td><span class="dot" style="background:var(--oral)"></span>Oral Medication</td>
-        <td>7.2%</td>
-        <td class="na">—</td>
-        <td>3.43</td>
-        <td class="na">—</td>
-        <td>3.72</td>
+        <td>25–26</td><td>27</td><td>5.4 – 11.3%</td>
       </tr>
       <tr>
-        <td>1003</td>
-        <td><span class="dot" style="background:var(--oral)"></span>Oral Medication</td>
-        <td>7.8%</td>
-        <td>3.29</td>
-        <td>3.28</td>
-        <td>3.53</td>
-        <td>3.44</td>
-      </tr>
-      <tr>
-        <td>1005</td>
         <td><span class="dot" style="background:var(--insulin)"></span>Insulin-dependent</td>
-        <td>9.5%</td>
-        <td>4.16</td>
-        <td>4.31</td>
-        <td>3.66</td>
-        <td>3.69</td>
+        <td>11</td><td>11</td><td>5.3 – 9.5%</td>
       </tr>
     </tbody>
   </table>
-  <p style="font-size:0.8rem; color:var(--muted); margin-top:0.3rem;">
-    Participant 1004 was missing the left eye FLIO acquisition (—).
+  <p style="font-size:0.8rem;color:var(--muted);margin-top:0.4rem;">
+    Slight differences in left vs right eye n reflect missing acquisitions for individual participants.
   </p>
 
   <!-- Figure 1 -->
@@ -303,17 +290,16 @@
   <div class="figure">
     <img src="fig1_boxplot_by_group.png" alt="Boxplot of tau_mean by diabetes group across 4 FLIO channels" />
     <p class="fig-caption">
-      <strong>Fig. 1.</strong> Mean fluorescence lifetime (τ<sub>mean</sub>, ns) across four FLIO channels,
-      grouped by diabetes status. Each box represents one participant (n=1 per group except Oral Medication n=2
-      in SW/LW right eye). Non-diabetic participants (No DM, Pre-DM) consistently show higher τ<sub>mean</sub>
-      than participants on oral medication across all channels.
+      <strong>Fig. 1.</strong> τ<sub>mean</sub> (ns) distributions across four FLIO channels by diabetes group.
+      Boxes show IQR; whiskers extend to 1.5×IQR; outliers excluded for clarity.
+      With n=100, distributions overlap substantially across all groups.
     </p>
   </div>
   <p>
-    Non-diabetic participants show higher τ<sub>mean</sub> across all channels relative to the
-    oral medication group. The insulin-dependent participant shows intermediate values — higher
-    than the oral medication patients — which may reflect metabolic heterogeneity or a treatment
-    effect, though n=1 precludes interpretation.
+    The boxplots reveal large within-group variance that largely eclipses any between-group signal.
+    In the SW channels, groups are nearly indistinguishable by median. The LW channels show
+    a slightly tighter distribution with a modest downward trend from No DM → Oral/Insulin,
+    but the overlap is extensive.
   </p>
 
   <!-- Figure 2 -->
@@ -321,15 +307,18 @@
   <div class="figure">
     <img src="fig2_scatter_vs_hba1c.png" alt="Scatter plot of tau_mean vs HbA1c for SW and LW left eye" />
     <p class="fig-caption">
-      <strong>Fig. 2.</strong> τ<sub>mean</sub> (ns) plotted against HbA1c (%) for the short-wavelength (left)
-      and long-wavelength (right) left-eye channels. Dashed line shows the linear regression fit;
-      dotted vertical line marks the ADA diagnostic threshold (HbA1c = 6.5%).
+      <strong>Fig. 2.</strong> τ<sub>mean</sub> (ns) vs HbA1c (%) for SW left (left panel) and
+      LW left (right panel) channels. Each point is one participant, colored by diabetes group.
+      Linear regression (dashed) has a shallow negative slope in both channels; the dotted line
+      marks the ADA 6.5% threshold.
     </p>
   </div>
   <p>
-    A negative trend is visible in both channels: participants with higher HbA1c tend to have shorter
-    retinal fluorescence lifetimes. The regression is consistent across SW and LW, though the insulin
-    participant (HbA1c 9.5%) partially breaks the monotonic pattern.
+    The scatter shows high inter-individual variability in τ<sub>mean</sub> at any given HbA1c level.
+    The negative regression slope is present but very shallow (r ≈ −0.04 to −0.10),
+    indicating that HbA1c alone explains only a small fraction of variance in retinal lifetime
+    at this sample size. Note the outlier with τ<sub>mean</sub> ~6.4 ns visible in both panels —
+    a participant with markedly long fluorescence lifetimes relative to the cohort.
   </p>
 
   <!-- Figure 3 -->
@@ -337,86 +326,129 @@
   <div class="figure">
     <img src="fig3_hba1c_distribution.png" alt="HbA1c distribution histogram by diabetes group" />
     <p class="fig-caption">
-      <strong>Fig. 3.</strong> HbA1c distribution across diabetes groups. The five participants span
-      the full glycemic range (5.6–9.5%), with the ADA 6.5% threshold (dashed) cleanly separating
-      the non-diabetic from diabetic participants in this pilot cohort.
+      <strong>Fig. 3.</strong> HbA1c distribution by diabetes group (n=100). The majority of participants
+      cluster in the 5–7% range. Oral medication and insulin groups extend to higher HbA1c values,
+      but most participants — including some diabetic ones — fall near the ADA 6.5% threshold.
     </p>
   </div>
+  <p>
+    The distribution highlights an important confound: a large fraction of participants across all
+    four diabetes groups have HbA1c values clustered tightly between 5 and 7%, making HbA1c a
+    noisy separator in this cohort. This likely attenuates the measurable correlation between HbA1c
+    and FLIO lifetime.
+  </p>
 
   <!-- Figure 4 -->
   <h2>Figure 4 — τ<sub>mean</sub> Across HbA1c Bins</h2>
   <div class="figure">
     <img src="fig4_tau_by_hba1c_bins.png" alt="Mean tau_mean per 1% HbA1c bin" />
     <p class="fig-caption">
-      <strong>Fig. 4.</strong> Mean τ<sub>mean</sub> per 1%-wide HbA1c bin (±SEM shading) for
-      SW left and LW left channels. The sharp drop from the 5–6% bin to the 7–8% bin
-      (~1.4 ns in SW, ~0.5 ns in LW) crosses the ADA threshold, with a partial recovery
-      at HbA1c ~9.5% driven by the single insulin participant.
+      <strong>Fig. 4.</strong> Mean τ<sub>mean</sub> ±SEM per 1%-wide HbA1c bin. Bin sizes are annotated
+      (n=60 dominates the 5–6% bin; higher HbA1c bins have n=1–6). The non-monotonic pattern at
+      high HbA1c (≥8%) is driven by very small bin sizes and should not be interpreted.
     </p>
   </div>
+  <p>
+    The 5–6% bin (n=60) shows a stable τ<sub>mean</sub> near 3.85–3.87 ns (SW) and 3.66 ns (LW).
+    Beyond 6.5%, bin sizes drop sharply, making the apparent trend unreliable.
+    The full 1,792-participant dataset is needed to populate the diabetic range (HbA1c ≥ 7%) sufficiently.
+  </p>
 
   <!-- Quantification -->
   <h2>Quantification</h2>
 
-  <h3>Group Means (left eye, pilot n=5)</h3>
+  <h3>Group Means ± SD</h3>
   <table>
     <thead>
-      <tr><th>Group</th><th>HbA1c</th><th>SW Left τ<sub>mean</sub> (ns)</th><th>LW Left τ<sub>mean</sub> (ns)</th></tr>
+      <tr><th>Group</th><th>n (left)</th><th>SW Left (ns)</th><th>SW Right (ns)</th><th>LW Left (ns)</th><th>LW Right (ns)</th></tr>
     </thead>
     <tbody>
-      <tr><td><span class="dot" style="background:var(--nodm)"></span>No DM</td><td>5.6%</td><td>4.81</td><td>4.08</td></tr>
-      <tr><td><span class="dot" style="background:var(--predm)"></span>Pre-DM / Lifestyle</td><td>5.7%</td><td>4.63</td><td>3.99</td></tr>
-      <tr><td><span class="dot" style="background:var(--oral)"></span>Oral Medication (1003)</td><td>7.8%</td><td>3.29</td><td>3.53</td></tr>
-      <tr><td><span class="dot" style="background:var(--oral)"></span>Oral Medication (1004)</td><td>7.2%</td><td class="na">—</td><td class="na">—</td></tr>
-      <tr><td><span class="dot" style="background:var(--insulin)"></span>Insulin</td><td>9.5%</td><td>4.16</td><td>3.66</td></tr>
+      <tr>
+        <td><span class="dot" style="background:var(--nodm)"></span>No DM</td>
+        <td>34</td>
+        <td>3.87 ± 0.53</td><td>3.75 ± 0.33</td><td>3.69 ± 0.49</td><td>3.61 ± 0.18</td>
+      </tr>
+      <tr>
+        <td><span class="dot" style="background:var(--predm)"></span>Pre-DM / Lifestyle</td>
+        <td>27</td>
+        <td>3.91 ± 0.48</td><td>3.90 ± 0.51</td><td>3.68 ± 0.31</td><td>3.64 ± 0.25</td>
+      </tr>
+      <tr>
+        <td><span class="dot" style="background:var(--oral)"></span>Oral Medication</td>
+        <td>25–26</td>
+        <td>3.76 ± 0.42</td><td>3.72 ± 0.49</td><td>3.56 ± 0.10</td><td>3.60 ± 0.20</td>
+      </tr>
+      <tr>
+        <td><span class="dot" style="background:var(--insulin)"></span>Insulin</td>
+        <td>11</td>
+        <td>3.75 ± 0.43</td><td>3.67 ± 0.34</td><td>3.57 ± 0.12</td><td>3.54 ± 0.09</td>
+      </tr>
     </tbody>
   </table>
 
   <h3>Diabetic vs Non-Diabetic (HbA1c threshold 6.5%)</h3>
   <table>
     <thead>
-      <tr><th>Channel</th><th>DM (n=2–3)</th><th>No-DM (n=2)</th><th>Δτ (ns)</th><th>Δτ (%)</th></tr>
+      <tr><th>Channel</th><th>DM (n=19–22)</th><th>No-DM (n=75–78)</th><th>Δτ (ns)</th><th>Δτ (%)</th></tr>
     </thead>
     <tbody>
-      <tr><td>SW Left</td><td>3.73 ± 0.44</td><td>4.72 ± 0.09</td><td>−0.99</td><td>−21%</td></tr>
-      <tr><td>LW Left</td><td>3.59 ± 0.07</td><td>4.03 ± 0.04</td><td>−0.44</td><td>−11%</td></tr>
+      <tr><td>SW Left</td> <td>3.74 ± 0.44</td><td>3.86 ± 0.49</td><td class="diff">−0.12</td><td>−3%</td></tr>
+      <tr><td>SW Right</td><td>3.70 ± 0.50</td><td>3.79 ± 0.42</td><td class="diff">−0.09</td><td>−2%</td></tr>
+      <tr><td>LW Left</td> <td>3.56 ± 0.12</td><td>3.66 ± 0.38</td><td class="diff">−0.09</td><td>−3%</td></tr>
+      <tr><td>LW Right</td><td>3.58 ± 0.19</td><td>3.61 ± 0.20</td><td class="diff">−0.03</td><td>−1%</td></tr>
     </tbody>
   </table>
 
-  <h3>Correlation with HbA1c (Pearson r)</h3>
+  <h3>Correlation with HbA1c (Pearson r, n=100)</h3>
   <table>
     <thead>
       <tr><th>Channel</th><th>r</th><th>p-value</th><th>Significance</th></tr>
     </thead>
     <tbody>
-      <tr><td>SW Left Eye</td>  <td>−0.59</td><td>0.30</td><td class="ns">ns</td></tr>
-      <tr><td>SW Right Eye</td> <td>+0.23</td><td>0.69</td><td class="ns">ns</td></tr>
-      <tr><td>LW Left Eye</td>  <td>−0.82</td><td>0.039</td><td class="sig">* p &lt; 0.05</td></tr>
-      <tr><td>LW Right Eye</td> <td>−0.07</td><td>0.91</td><td class="ns">ns</td></tr>
+      <tr><td>SW Left Eye</td>  <td>−0.04</td><td>0.68</td><td class="ns">ns</td></tr>
+      <tr><td>SW Right Eye</td> <td>−0.005</td><td>0.96</td><td class="ns">ns</td></tr>
+      <tr><td>LW Left Eye</td>  <td>−0.10</td><td>0.33</td><td class="ns">ns</td></tr>
+      <tr><td>LW Right Eye</td> <td>−0.015</td><td>0.88</td><td class="ns">ns</td></tr>
     </tbody>
   </table>
 
   <!-- Interpretation -->
   <h2>Interpretation</h2>
-  <div class="callout">
-    The direction of the effect — <strong>shorter retinal fluorescence lifetimes at higher HbA1c</strong> —
-    is consistent with the published FLIO literature on T2DM, where metabolic changes in the outer retina
-    (altered NADH/FAD redox ratio, advanced glycation end-products) shorten measured fluorescence lifetimes.
-    The LW left-eye channel reaches nominal significance (r = −0.82, p = 0.039) even at n=5.
+
+  <div class="callout key">
+    <strong>Key finding:</strong> The large effect sizes seen in the 5-participant pilot (Δτ ~1 ns, r = −0.82)
+    were sampling artefacts. At n=100, differences between DM and No-DM participants are
+    small (Δτ ~ 0.09–0.12 ns, ~2–3%) and correlations with HbA1c are non-significant across all channels.
+    The direction remains consistent with published FLIO literature, but requires the full cohort to assess.
   </div>
+
+  <p>
+    The n=100 results reflect the substantial inter-individual variability in retinal fluorescence lifetime —
+    τ<sub>mean</sub> standard deviations (~0.4–0.5 ns in the SW channel) are 3–5× larger than the
+    group mean differences (~0.09–0.12 ns). This does not rule out a real effect; it means n=100
+    is underpowered to detect it reliably.
+  </p>
+  <p>
+    A power calculation using these effect sizes suggests that detecting a Δτ of 0.10 ns with
+    SD ≈ 0.45 ns at 80% power (two-sided α=0.05) requires approximately <strong>n ≈ 640 per group</strong>.
+    The full cohort provides ~560 non-DM, ~260 oral medication, and ~86 insulin participants — giving
+    adequate power for the oral medication comparison and marginal power for the insulin group.
+  </p>
+
   <div class="callout warn">
-    <strong>Caveat:</strong> These results are from 5 participants (n=1 per group for most categories)
-    and should be treated exclusively as a pipeline validation. No conclusions about group differences
-    should be drawn. The full 1,792-participant analysis is required for any inference.
+    <strong>Caveat:</strong> τ<sub>mean</sub> (intensity-weighted mean photon arrival time) is a simplified
+    lifetime proxy. Full bi-exponential fitting (τ₁, τ₂, α₁, α₂) may reveal subtler group differences
+    not captured by the mean. Region-of-interest analysis (macula vs optic disc vs periphery) could
+    also improve sensitivity. These analyses are planned for the full-cohort run.
   </div>
 
   <!-- Next steps -->
   <h2>Next Steps</h2>
-  <ul style="padding-left:1.5rem; line-height:2;">
-    <li>Run full extraction across all 1,792 participants with FLIO + HbA1c data</li>
+  <ul style="padding-left:1.5rem; line-height:2.2;">
+    <li>Run full extraction across all 1,792 participants (SLURM job, ~90 min)</li>
     <li>Apply bi-exponential fitting (τ₁, τ₂, α₁, α₂) for higher-fidelity lifetime estimates</li>
-    <li>Separate analysis by macular, optic disc, and peripheral retinal zones</li>
-    <li>Control for age, sex, and clinical site in regression models</li>
+    <li>Region-of-interest analysis: macular, optic disc, and peripheral zones separately</li>
+    <li>Multivariate regression controlling for age, sex, and clinical site</li>
     <li>Cross-validate using the recommended train/val/test split from <code>participants.tsv</code></li>
   </ul>
 
@@ -424,7 +456,7 @@
 
 <footer>
   <p>Data: <a href="https://doi.org/10.60775/fairhub.3" target="_blank">AI-READI v3.0.0</a> —
-  UC San Diego Visual Reasoning Lab &nbsp;·&nbsp; Generated May 2026</p>
+  UC San Diego Visual Reasoning Lab &nbsp;·&nbsp; Updated May 2026</p>
 </footer>
 
 </body>
